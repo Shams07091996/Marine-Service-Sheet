@@ -1,0 +1,55 @@
+{# templates/Vessels/services/crew_change.html #}
+{# This partial is injected into the service modal body. #}
+{# The crew modal is managed separately via openCrewModal() / saveCrewData(). #}
+
+<div style="text-align:center;padding:20px 0 10px;">
+  <div style="font-size:32px;margin-bottom:10px;">👥</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--teal);margin-bottom:6px;">
+    CREW CHANGE
+  </div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">
+    Manage on-signers and off-signers via the crew manager below.
+  </div>
+</div>
+
+<div id="crew-partial-summary"
+  style="background:rgba(0,180,216,0.07);border:1px solid rgba(0,180,216,0.2);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+  <div>
+    <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Current crew</div>
+    <div style="display:flex;gap:10px;">
+      <span id="crew-partial-on-count"
+        style="background:rgba(82,183,136,0.15);border:1px solid rgba(82,183,136,0.3);color:var(--success);border-radius:10px;padding:3px 12px;font-size:12px;font-weight:700;">
+        ↑ <span id="crew-on-num">0</span> On-signers
+      </span>
+      <span id="crew-partial-off-count"
+        style="background:rgba(244,162,97,0.15);border:1px solid rgba(244,162,97,0.3);color:var(--gold);border-radius:10px;padding:3px 12px;font-size:12px;font-weight:700;">
+        ↓ <span id="crew-off-num">0</span> Off-signers
+      </span>
+    </div>
+  </div>
+  <button type="button" onclick="openCrewModal()"
+    style="background:linear-gradient(135deg,var(--teal),var(--teal2));border:none;border-radius:8px;padding:10px 20px;color:var(--navy);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">
+    Manage Crew
+  </button>
+</div>
+
+<div style="font-size:12px;color:var(--muted);text-align:center;padding-bottom:4px;">
+  Click <strong style="color:var(--white);">Manage Crew</strong> to add on-signers and off-signers, then click <strong style="color:var(--white);">Save</strong> in this modal.
+</div>
+
+<script>
+(function () {
+  /* Refresh the badge counts whenever this partial is rendered */
+  function refreshCrewCounts() {
+    var on  = (window.tempCrewData && window.tempCrewData.onSigners)  ? window.tempCrewData.onSigners.length  : 0;
+    var off = (window.tempCrewData && window.tempCrewData.offSigners) ? window.tempCrewData.offSigners.length : 0;
+    var onEl  = document.getElementById('crew-on-num');
+    var offEl = document.getElementById('crew-off-num');
+    if (onEl)  onEl.textContent  = on;
+    if (offEl) offEl.textContent = off;
+  }
+  refreshCrewCounts();
+  /* Re-run every second in case the user opens/closes the crew modal */
+  window._crewCountInterval = setInterval(refreshCrewCounts, 1000);
+})();
+</script>

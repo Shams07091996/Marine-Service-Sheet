@@ -1,0 +1,117 @@
+/* ─────────────────────────────────────────────────────────
+   Pagination Bar  —  paste into your existing styles.css
+   ───────────────────────────────────────────────────────── */
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface, #1a2535);
+  border-top: 1px solid var(--border, #2c3e55);
+  border-radius: 0 0 8px 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted, #8fa8c4);
+  user-select: none;
+}
+
+/* left side: "Showing X–Y of Z" */
+.pag-info {
+  min-width: 9rem;
+  white-space: nowrap;
+}
+
+/* centre: page number buttons */
+.pag-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pag-page-btn,
+.pag-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--border, #2c3e55);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted, #8fa8c4);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pag-page-btn:hover:not(.active),
+.pag-nav-btn:hover:not(:disabled) {
+  background: var(--surface-hover, #223047);
+  color: var(--text, #cde0f8);
+  border-color: var(--accent, #1fa8c9);
+}
+
+.pag-page-btn.active {
+  background: var(--accent, #1fa8c9);
+  color: #fff;
+  border-color: var(--accent, #1fa8c9);
+  font-weight: 600;
+  cursor: default;
+}
+
+.pag-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pag-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 2rem;
+  color: var(--text-muted, #8fa8c4);
+  pointer-events: none;
+}
+
+/* right side: "Rows per page" selector */
+.pag-per-page {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.pag-per-page label {
+  color: var(--text-muted, #8fa8c4);
+}
+
+.pag-per-page select {
+  background: var(--surface-hover, #223047);
+  color: var(--text, #cde0f8);
+  border: 1px solid var(--border, #2c3e55);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.pag-per-page select:focus {
+  border-color: var(--accent, #1fa8c9);
+}
+
+/* responsive — stack on very small screens */
+@media (max-width: 500px) {
+  .pagination-bar {
+    justify-content: center;
+  }
+  .pag-info {
+    width: 100%;
+    text-align: center;
+  }
+}

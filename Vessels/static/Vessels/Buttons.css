@@ -1,0 +1,261 @@
+/* ═══════════════════════════════════════════════════════
+   buttons.css — all button variants and form controls
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── PRIMARY ─── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  border: none;
+  color: var(--navy);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ─── SECONDARY ─── */
+.btn-secondary {
+  background: var(--navy3);
+  border: 1px solid rgba(0,180,216,0.3);
+  color: var(--teal);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-secondary:hover { background: rgba(0,180,216,0.1); }
+
+/* ─── GOLD ─── */
+.btn-gold {
+  background: rgba(244,162,97,0.12);
+  border: 1px solid rgba(244,162,97,0.4);
+  color: var(--gold);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-gold:hover { background: var(--gold); color: var(--navy); }
+
+/* ─── CANCEL ─── */
+.btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ─── DANGER ─── */
+.btn-danger {
+  background: rgba(230,57,70,0.1);
+  border: 1px solid rgba(230,57,70,0.3);
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-danger:hover { background: var(--danger); color: white; }
+
+/* ─── FILTER BUTTONS ─── */
+.filter-btn {
+  background: var(--navy3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+.filter-btn.active     { background: var(--teal);      border-color: var(--teal);      color: var(--navy); font-weight: 600; }
+.filter-btn.ark.active { background: var(--ark-color); border-color: var(--ark-color); color: var(--navy); }
+.filter-btn.msk.active { background: var(--msk-color); border-color: var(--msk-color); color: var(--navy); }
+.filter-btn.oth.active { background: var(--oth-color); border-color: var(--oth-color); color: var(--navy); }
+
+/* ─── EDIT / DELETE INLINE BUTTONS ─── */
+.edit-btn {
+  background: rgba(0,180,216,0.1);
+  border: 1px solid rgba(0,180,216,0.3);
+  color: var(--teal);
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.edit-btn:hover { background: var(--teal); color: var(--navy); }
+
+.delete-vessel-btn {
+  background: rgba(230,57,70,0.1);
+  border: 1px solid rgba(230,57,70,0.3);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  margin-left: auto;
+}
+.delete-vessel-btn:hover { background: var(--danger); color: white; }
+
+/* Table row delete button */
+.delete-row-btn {
+  background: rgba(230,57,70,0.08);
+  border: 1px solid rgba(230,57,70,0.25);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.delete-row-btn:hover { background: var(--danger); color: white; }
+
+/* Table view/summary button */
+.view-btn {
+  background: transparent;
+  border: 1px solid rgba(0,180,216,0.3);
+  color: var(--teal);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.view-btn:hover { background: var(--teal); color: var(--navy); }
+
+/* ─── ADD SERVICE / SUMMARY ROW BUTTONS ─── */
+.add-svc-row-btn {
+  background: rgba(82,183,136,0.08);
+  border: 1px dashed rgba(82,183,136,0.3);
+  color: var(--success);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  width: 100%;
+  transition: all 0.2s;
+  text-align: center;
+}
+.add-svc-row-btn:hover { background: rgba(82,183,136,0.16); border-color: var(--success); }
+
+/* ─── REMOVE SERVICE ROW BUTTON ─── */
+.remove-svc-btn {
+  background: rgba(230,57,70,0.1);
+  border: 1px solid rgba(230,57,70,0.3);
+  color: var(--danger);
+  border-radius: 6px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.remove-svc-btn:hover { background: var(--danger); color: white; }
+
+/* ─── CREW BUTTONS ─── */
+.add-crew-btn {
+  background: rgba(82,183,136,0.1);
+  border: 1px dashed var(--success);
+  color: var(--success);
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.add-crew-btn:hover { background: rgba(82,183,136,0.2); }
+
+/* ─── LOGIN BUTTON ─── */
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  border: none;
+  border-radius: 10px;
+  color: var(--navy);
+  padding: 13px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+.login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.login-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── NOTIFICATION BUTTON ─── */
+.notif-btn {
+  position: relative;
+  background: rgba(0,180,216,0.08);
+  border: 1px solid rgba(0,180,216,0.25);
+  border-radius: 10px;
+  color: var(--teal);
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+.notif-btn:hover { background: rgba(0,180,216,0.18); }
+
+.notif-badge {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: var(--danger);
+  color: white;
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  font-size: 10px; font-weight: 700;
+  display: none; /* shown via JS when there are notifications */
+  align-items: center; justify-content: center;
+  border: 2px solid var(--navy2);
+}

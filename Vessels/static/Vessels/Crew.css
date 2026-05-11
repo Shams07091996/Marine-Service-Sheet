@@ -1,0 +1,194 @@
+/* ═══════════════════════════════════════════════════════
+   crew.css — crew modal cards, crew summary display,
+   flight segments, on/off signer sections
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── CREW MEMBER CARD (edit modal) ─── */
+.crew-member-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.crew-member-header {
+  padding: 12px 16px;
+  background: rgba(0,180,216,0.08);
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; transition: background 0.2s;
+}
+.crew-member-header:hover { background: rgba(0,180,216,0.14); }
+.crew-member-name { font-weight: 600; color: var(--white); font-size: 13px; }
+.crew-member-card .crew-member-details {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.crew-member-card.expanded .crew-member-details { display: block; }
+
+/* ─── CREW COUNT BADGES ─── */
+.crew-count-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 2px 10px; border-radius: 10px;
+}
+.on-badge  { background: rgba(82,183,136,0.2);  color: var(--success); border: 1px solid rgba(82,183,136,0.3); }
+.off-badge { background: rgba(244,162,97,0.2);  color: var(--gold);    border: 1px solid rgba(244,162,97,0.3); }
+
+/* ─── CREW SUMMARY CARD (vessel summary modal) ─── */
+.crew-summary-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.crew-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(0,180,216,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+}
+.crew-summary-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px; letter-spacing: 1.5px;
+  color: var(--teal); flex: 1;
+}
+.crew-summary-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 600px) {
+  .crew-summary-body { grid-template-columns: 1fr; }
+}
+
+/* ─── ON / OFF SIGNER SECTIONS ─── */
+.crew-group-section {
+  padding: 14px 0 14px;
+}
+.on-section  { border-right: 1px solid rgba(255,255,255,0.06); }
+.off-section { padding: 14px 0 14px; }
+
+.crew-group-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px; letter-spacing: 2px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 6px;
+}
+.on-label  { color: var(--success); }
+.off-label { color: var(--gold); }
+
+.crew-group-list { padding: 4px 0; }
+
+/* ─── CREW RICH CARD ─── */
+.crew-rich-card {
+  margin: 6px 12px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.crew-rich-card.on-card  { background: rgba(82,183,136,0.06);  border-color: rgba(82,183,136,0.2); }
+.crew-rich-card.off-card { background: rgba(244,162,97,0.06);  border-color: rgba(244,162,97,0.2); }
+
+.crew-rich-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 10px; margin-bottom: 8px;
+}
+.crew-rich-name { font-weight: 700; font-size: 14px; color: var(--white); }
+.crew-rich-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ─── CREW META CHIPS ─── */
+.crew-meta-chip {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 9px; border-radius: 10px;
+}
+.rank-chip { background: rgba(0,180,216,0.15); color: var(--teal);   border: 1px solid rgba(0,180,216,0.25); }
+.nat-chip  { background: rgba(255,255,255,0.07); color: var(--muted); border: 1px solid rgba(255,255,255,0.1); }
+
+/* ─── CREW DOCS LINE ─── */
+.crew-docs {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 8px;
+}
+.crew-docs strong { color: var(--white); }
+
+/* ─── FLIGHT INFO (crew summary) ─── */
+.crew-flight-info {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 6px; padding: 5px 10px;
+  font-size: 12px; flex-wrap: wrap; margin-top: 6px;
+}
+.flight-no    { color: var(--teal); font-weight: 700; min-width: 120px; }
+.flight-route { color: var(--white); flex: 1; }
+.flight-arrow { color: var(--muted); margin: 0 4px; }
+.flight-time  { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+/* ─── RAW FLIGHT TEXT (fallback) ─── */
+.crew-raw-flight {
+  font-size: 12px; color: var(--muted);
+  margin-top: 6px; font-style: italic;
+}
+
+/* ─── NONE PLACEHOLDER ─── */
+.crew-none {
+  font-size: 13px; color: var(--muted);
+  font-style: italic; text-align: center;
+  padding: 16px 0;
+}
+
+/* ─── REMOVE CREW BUTTON ─── */
+.btn-remove-crew {
+  background: rgba(230,57,70,0.1);
+  border: 1px solid rgba(230,57,70,0.3);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.btn-remove-crew:hover { background: var(--danger); color: white; }
+
+/* ─── CREW CARD HEADER CHIPS ─── */
+.crew-rank-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(0,180,216,0.15);
+  color: var(--teal);
+  border: 1px solid rgba(0,180,216,0.25);
+  margin-left: 6px;
+}
+
+.crew-nat-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-left: 4px;
+}
+
+.crew-flight-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(244,162,97,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(244,162,97,0.25);
+  margin-left: 4px;
+}

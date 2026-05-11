@@ -1,0 +1,262 @@
+/* ─── ALERT BANNER (collapsible, sits below topbar) ─── */
+#notifAlertBanner {
+  display: none;                 /* shown via JS when there are notifications */
+  flex-direction: column;
+  width: 100%;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+ 
+/* ── Header bar (always visible, click to toggle) ── */
+.notif-banner-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 24px;
+  background: rgba(0,0,0,0.25);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.15s;
+}
+.notif-banner-header:hover { background: rgba(255,255,255,0.04); }
+ 
+.notif-banner-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: 1;
+}
+ 
+/* pill chips showing count per group type */
+.notif-banner-chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+ 
+.notif-chip {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 9px; border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.notif-chip.today    { background: rgba(230,57,70,0.18);  color: var(--danger); border: 1px solid rgba(230,57,70,0.35); }
+.notif-chip.tomorrow { background: rgba(244,162,97,0.15); color: var(--gold);   border: 1px solid rgba(244,162,97,0.35); }
+.notif-chip.unhandled    { background: rgba(244,162,97,0.12); color: var(--gold);   border: 1px solid rgba(244,162,97,0.3); }
+.notif-chip.missing-agent{ background: rgba(230,57,70,0.12);  color: var(--danger); border: 1px solid rgba(230,57,70,0.3); }
+ 
+.notif-banner-chevron {
+  color: var(--muted);
+  font-size: 11px;
+  transition: transform 0.25s;
+}
+/* rotate chevron when open */
+#notifAlertBanner.expanded .notif-banner-chevron {
+  transform: rotate(180deg);
+}
+ 
+/* ── Collapsible body ── */
+.notif-banner-body {
+  display: none;
+  flex-direction: column;
+}
+#notifAlertBanner.expanded .notif-banner-body {
+  display: flex;
+}
+ 
+/* ── Group header inside the body ── */
+.notif-banner-group-label {
+  font-size: 9px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 6px 24px 4px;
+  color: var(--muted);
+  background: rgba(0,0,0,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.notif-banner-group-label.today         { color: var(--danger); }
+.notif-banner-group-label.tomorrow      { color: var(--gold);   }
+.notif-banner-group-label.unhandled     { color: var(--gold);   }
+.notif-banner-group-label.missing-agent { color: var(--danger); }
+ 
+/* ── Individual rows (unchanged visual style) ── */
+.notif-alert-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 32px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; gap: 8px;
+  flex-wrap: wrap;
+  transition: filter 0.15s;
+}
+.notif-alert-row:hover { filter: brightness(1.18); }
+ 
+.notif-alert-row.today    { background: rgba(230,57,70,0.12);  border-bottom: 1px solid rgba(230,57,70,0.15); }
+.notif-alert-row.tomorrow { background: rgba(244,162,97,0.10); border-bottom: 1px solid rgba(244,162,97,0.15); }
+.notif-alert-row.unhandled    { background: rgba(244,162,97,0.08); border-bottom: 1px solid rgba(244,162,97,0.15); }
+.notif-alert-row.missing-agent{ background: rgba(230,57,70,0.08);  border-bottom: 1px solid rgba(230,57,70,0.15); }
+ 
+.notif-alert-label {
+  font-size: 10px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.notif-alert-row.today         .notif-alert-label { color: var(--danger); }
+.notif-alert-row.tomorrow      .notif-alert-label { color: var(--gold);   }
+.notif-alert-row.unhandled     .notif-alert-label { color: var(--gold);   }
+.notif-alert-row.missing-agent .notif-alert-label { color: var(--danger); }
+ 
+.notif-alert-vessel { font-weight: 700; font-size: 13px; color: var(--white); }
+ 
+.notif-alert-svc {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 8px;
+}
+.notif-alert-row.today    .notif-alert-svc { background: rgba(230,57,70,0.15);  color: var(--danger); border: 1px solid rgba(230,57,70,0.3); }
+.notif-alert-row.tomorrow .notif-alert-svc { background: rgba(244,162,97,0.15); color: var(--gold);   border: 1px solid rgba(244,162,97,0.3); }
+
+/* ─── NOTIFICATION PANEL (side dropdown) ─── */
+#notifPanel {
+  display: none;
+  position: fixed;
+  top: 70px; right: 24px;
+  width: 380px; max-height: 540px;
+  background: var(--navy2);
+  border: 1px solid rgba(0,180,216,0.3);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  z-index: 500;
+  overflow: hidden;
+  flex-direction: column;
+}
+#notifPanel.open { display: flex !important; flex-direction: column; }
+
+#notifPanelBody {
+  overflow-y: auto;
+  padding: 12px;
+  flex: 1;
+  max-height: 460px;
+}
+
+/* ─── PANEL EMPTY STATE ─── */
+.notif-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.notif-empty-icon {
+  font-size: 28px;
+  color: var(--success);
+  margin-bottom: 8px;
+}
+
+/* ─── GROUP LABELS (Today / Tomorrow) ─── */
+.notif-group-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px; letter-spacing: 2px;
+  padding: 6px 8px 4px;
+  margin-bottom: 6px;
+  margin-top: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.notif-group-label.today    { color: var(--danger); }
+.notif-group-label.tomorrow { color: var(--gold); }
+
+/* ─── PANEL ITEMS ─── */
+.notif-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.notif-item:hover { background: rgba(255,255,255,0.06); }
+.notif-item.today    { border-left: 3px solid var(--danger); }
+.notif-item.tomorrow { border-left: 3px solid var(--gold); }
+
+.notif-vessel-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.notif-vessel-date {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* ─── SERVICE TAGS INSIDE PANEL ─── */
+.notif-services-list { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.notif-svc-tag {
+  font-size: 11px; font-weight: 500;
+  padding: 2px 8px; border-radius: 8px;
+  background: rgba(82,183,136,0.12);
+  color: var(--success);
+  border: 1px solid rgba(82,183,136,0.25);
+}
+.notif-no-services {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ─── NOTIFICATION BADGE ─── */
+.notif-badge {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: var(--danger);
+  color: white;
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  font-size: 10px; font-weight: 700;
+  display: none;
+  align-items: center; justify-content: center;
+  border: 2px solid var(--navy2);
+}
+
+.notif-alert-row.unhandled {
+  background: rgba(244,162,97,0.1);
+  border-bottom: 1px solid rgba(244,162,97,0.2);
+}
+.notif-alert-row.unhandled .notif-alert-label { color: var(--gold); }
+
+.notif-group-label.unhandled { color: var(--gold); }
+
+.notif-item.unhandled { border-left: 3px solid var(--gold); }
+
+.notif-svc-tag.unhandled-tag {
+  background: rgba(244,162,97,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(244,162,97,0.25);
+}
+
+.notif-alert-row.missing-agent {
+  background: rgba(230,57,70,0.1);
+  border-bottom: 1px solid rgba(230,57,70,0.2);
+}
+.notif-alert-row.missing-agent .notif-alert-label { color: var(--danger); }
+
+.notif-group-label.missing-agent { color: var(--danger); }
+
+.notif-item.missing-agent { border-left: 3px solid var(--danger); }
+
+.notif-svc-tag.missing-tag {
+  background: rgba(230,57,70,0.12);
+  color: var(--danger);
+  border: 1px solid rgba(230,57,70,0.25);
+}
+
+
+.notif-alert-row.no-timeline {
+  background: rgba(168,218,220,0.1);
+  border-bottom: 1px solid rgba(168,218,220,0.2);
+}
+.notif-alert-row.no-timeline .notif-alert-label { color: var(--oth-color); }
+.notif-group-label.no-timeline  { color: var(--oth-color); }
+.notif-item.no-timeline         { border-left: 3px solid var(--oth-color); }
+.notif-svc-tag.no-timeline-tag  {
+  background: rgba(168,218,220,0.12);
+  color: var(--oth-color);
+  border: 1px solid rgba(168,218,220,0.25);
+}

@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════
+   styles.css — master import file
+   Import order matters: base → layout → components
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@import 'Base.css';           /* variables, reset, scrollbar, spinner */
+@import 'Buttons.css';        /* all button variants                   */
+@import 'Crew.css';           /* crew cards, flights, on/off sections  */
+@import 'Forms.css';          /* inputs, selects, form-group, login    */
+@import 'layout.css';         /* sidebar, topbar, main-content         */
+@import 'Modals.css';         /* modal shell, header, footer, tabs     */
+@import 'Notifications.css';  /* alert banner, notification panel      */
+@import 'Services.css';       /* service detail cards, profit pills    */
+@import 'Summary.css';        /* service detail cards, profit pills    */
+@import 'Table.css';          /* vessels table, badges, svc tags       */
+@import 'Calendar.css';
+@import 'Timeline.css';
+@import 'Pagination.css';
+

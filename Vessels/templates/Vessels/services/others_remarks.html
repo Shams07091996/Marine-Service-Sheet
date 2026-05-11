@@ -1,0 +1,28 @@
+{# templates/Vessels/services/others_remarks.html #}
+{# Simple free-text notes field only. #}
+
+<div style="margin-bottom:8px;">
+  <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">
+    Remarks / Notes
+  </label>
+  <textarea id="svc-val"
+    rows="5"
+    placeholder="Enter any additional remarks or notes here…"
+    style="width:100%;background:var(--navy3);border:1px solid rgba(0,180,216,0.25);border-radius:8px;color:var(--white);padding:10px 14px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;transition:border-color 0.2s;min-height:120px;"
+    onfocus="this.style.borderColor='var(--teal)'"
+    onblur="this.style.borderColor='rgba(0,180,216,0.25)'"></textarea>
+</div>
+
+<div style="font-size:12px;color:var(--muted);">
+  This field is free text — enter any remarks, observations, or notes that don't fit other service types.
+</div>
+
+<script>
+(function () {
+  var existing = (window.tempServiceData && window.tempServiceData['Others / Remarks']);
+  var ta = document.getElementById('svc-val');
+  if (ta && typeof existing === 'string' && existing) {
+    ta.value = existing;
+  }
+})();
+</script>

@@ -1,0 +1,365 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Marine Service Sheet</title>
+    <link rel="icon" href="data:," />
+    <link href="{% static 'Vessels/styles.css' %}" rel="stylesheet" />
+    <link href="{% static 'Masterdata/css/Settings.css' %}" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    {% include 'Vessels/modals.html' %}
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="full-overlay">
+      <div class="spinner"></div>
+      <p class="overlay-msg">Connecting...</p>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div
+      id="loginScreen"
+      class="full-overlay full-overlay--hidden full-overlay--center"
+    >
+      <div class="login-card">
+        <div class="login-logo">
+          <i class="fa-solid fa-anchor login-anchor"></i>
+          <h1 class="login-title">
+            MARINE <span class="login-title--teal">SERVICE</span>
+          </h1>
+          <p class="login-subtitle">Sign in to access your data</p>
+        </div>
+        <div class="login-field">
+          <label>Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            autocomplete="username"
+          />
+        </div>
+        <div class="login-field">
+          <label>Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+        </div>
+        <button class="login-btn" id="loginBtn">Sign In</button>
+        <div id="loginError" class="login-error"></div>
+        <div class="login-forgot">
+          <a id="forgotPasswordLink">Forgot password?</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="appContent" class="app-content--hidden">
+      <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-brand">
+            <button
+              class="hamburger-btn"
+              id="hamburgerBtn"
+              title="Toggle sidebar"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+          <nav class="sidebar-nav">
+            <a class="nav-item active" id="nav-vessels" href="#">
+              <i class="fa-solid fa-ship"></i>
+              <span class="nav-label">Vessels</span>
+            </a>
+            <a class="nav-item" id="nav-dashboard" href="/dashboard/">
+              <i class="fa-solid fa-chart-bar"></i>
+              <span class="nav-label">Dashboard</span>
+            </a>
+            <a class="nav-item" id="nav-settings" href="/settings/">
+              <i class="fa-solid fa-gear"></i>
+              <span class="nav-label">Settings</span>
+            </a>
+            <a class="nav-item" id="nav-users" href="'#">
+              <i class="fa-solid fa-users"></i>
+              <span class="nav-label">Users</span>
+            </a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-bottom">
+            <div class="sidebar-user">
+              <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+              <div class="user-info">
+                <div class="user-name" id="userEmail">—</div>
+                <div class="user-role" id="userRoleBadge">—</div>
+              </div>
+            </div>
+            <button class="logout-nav-btn" id="logoutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span class="nav-label">Sign Out</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="main-content" id="mainContent">
+          <div class="topbar">
+            <div class="topbar-title">Vessels</div>
+            <div class="topbar-right"></div>
+          </div>
+
+          <div id="notifAlertBanner"></div>
+
+          <div id="notifPanel" class="notif-panel">
+            <div class="notif-panel-header">
+              <span class="notif-panel-title">NOTIFICATIONS</span>
+              <button class="notif-panel-close" id="notifPanelCloseBtn">
+                ✕
+              </button>
+            </div>
+            <div id="notifPanelBody" class="notif-panel-body"></div>
+          </div>
+
+          <!-- ── PAGE: VESSELS ───────────────────────────────────────────── -->
+          <div id="page-vessels" class="page-content">
+            <div class="controls">
+              <div class="search-wrap">
+                <span class="search-icon">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search vessel name"
+                />
+              </div>
+              <div class="date-filter-wrap">
+                <i
+                  class="fa-solid fa-calendar"
+                  style="color: var(--muted); font-size: 13px; flex-shrink: 0"
+                ></i>
+                <input
+                  type="text"
+                  id="filterDateFrom"
+                  class="date-filter-input date-picker-input"
+                  placeholder="From"
+                  maxlength="10"
+                  readonly
+                />
+                <span class="date-filter-sep">→</span>
+                <input
+                  type="text"
+                  id="filterDateTo"
+                  class="date-filter-input date-picker-input"
+                  placeholder="To"
+                  maxlength="10"
+                  readonly
+                />
+                <button class="btn-clear-date" onclick="clearDateFilter()">
+                  ✕
+                </button>
+              </div>
+              <select id="portSelector">
+                <option value="ALL">All Ports</option>
+                <option value="alexandria">Alexandria</option>
+                <option value="portsaid">Port Said</option>
+                <option value="damietta">Damietta</option>
+                <option value="suez">Suez</option>
+              </select>
+              <button class="filter-btn active" data-filter="ALL">All</button>
+              <button class="filter-btn ark" data-filter="ARK">ARK</button>
+              <button class="filter-btn msk" data-filter="MSK">MSK</button>
+              <button class="filter-btn oth" data-filter="OTH">Others</button>
+              <button class="filter-btn" data-filter="SERVICES">
+                Has Services
+              </button>
+              <span id="results-count"></span>
+              <button class="btn-primary" id="btn-add-vessel">
+                <i class="fa-solid fa-plus"></i> Add Vessel
+              </button>
+              <button class="btn-gold" id="btn-export-csv">
+                <i class="fa-solid fa-download"></i> Export CSV
+              </button>
+            </div>
+
+            <div id="portBanner"></div>
+
+            <div id="quickAddBar" class="quick-add-bar">
+              <label class="quick-add-label">Quick Add</label>
+              <input type="text" id="qa-name" placeholder="Vessel Name" />
+              <select id="qa-opr"></select>
+              <select id="qa-poc"></select>
+              <input
+                type="text"
+                id="qa-date"
+                class="date-picker-input"
+                readonly
+                placeholder="DD.MM.YYYY HH:mm"
+              />
+              <button class="btn-primary" id="btn-quick-add">Add</button>
+              <button class="btn-secondary" id="btn-quick-add-open">
+                <i class="fa-solid fa-plus"></i> Add &amp; Edit
+              </button>
+            </div>
+
+            <div class="table-container">
+              <table id="mainTable">
+                <thead>
+                  <tr>
+                    <th data-sort-key="vessel_name">
+                      Vessel Name
+                      <span class="sort-arrow"
+                        ><i class="fa-solid fa-sort"></i
+                      ></span>
+                    </th>
+                    <th data-sort-key="opr">
+                      OPR
+                      <span class="sort-arrow"
+                        ><i class="fa-solid fa-sort"></i
+                      ></span>
+                    </th>
+                    <th data-sort-key="poc">
+                      POC
+                      <span class="sort-arrow"
+                        ><i class="fa-solid fa-sort"></i
+                      ></span>
+                    </th>
+                    <th data-sort-key="date">
+                      Date
+                      <span class="sort-arrow"
+                        ><i class="fa-solid fa-sort"></i
+                      ></span>
+                    </th>
+                    <th>Services</th>
+                    <th data-sort-key="port">
+                      Port
+                      <span class="sort-arrow"
+                        ><i class="fa-solid fa-sort"></i
+                      ></span>
+                    </th>
+                    <th>Timeline</th>
+                    <th>Summary</th>
+                    <th>Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+
+              <div id="paginationBar" class="pagination-bar">
+                <span id="pagInfo" class="pag-info">—</span>
+                <div class="pag-pages">
+                  <button id="pagPrev" class="pag-nav-btn">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <div id="pagPages"></div>
+                  <button id="pagNext" class="pag-nav-btn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <div class="pag-per-page">
+                  <label for="pagPerPage">Rows per page</label>
+                  <select id="pagPerPage">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="emptyState" class="empty-state" hidden>
+                <div class="icon"><i class="fa-solid fa-ship"></i></div>
+                <p>No vessels found matching your search.</p>
+              </div>
+            </div>
+          </div>
+          <!-- /page-vessels -->
+
+          <!-- ── PAGE: SETTINGS ──────────────────────────────────────────── -->
+          <div id="page-settings" class="page-content" style="display: none">
+            <div class="st-grid">
+              <!-- OPRs -->
+              <div class="st-card">
+                <div class="st-card-header">
+                  <span class="st-card-title">
+                    <i class="fa-solid fa-building"></i> Operators (OPR)
+                  </span>
+                  <button class="btn-primary btn-sm" onclick="openAddOpr()">
+                    <i class="fa-solid fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="st-list" id="st-opr-list"></div>
+              </div>
+
+              <!-- POCs -->
+              <div class="st-card">
+                <div class="st-card-header">
+                  <span class="st-card-title">
+                    <i class="fa-solid fa-user-tie"></i> Port of Call (POC)
+                  </span>
+                  <button class="btn-primary btn-sm" onclick="openAddPoc()">
+                    <i class="fa-solid fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="st-list" id="st-poc-list"></div>
+              </div>
+
+              <!-- Agents -->
+              <!-- ← add this -->
+              <div class="st-card">
+                <div class="st-card-header">
+                  <span class="st-card-title">
+                    <i class="fa-solid fa-id-badge"></i> Agents
+                  </span>
+                  <button class="btn-primary btn-sm" onclick="openAddAgent()">
+                    <i class="fa-solid fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="st-list" id="st-agent-list"></div>
+              </div>
+
+              <!-- Exchange Rates -->
+              <div class="st-card st-card--wide">
+                <div class="st-card-header">
+                  <span class="st-card-title">
+                    <i class="fa-solid fa-coins"></i> Exchange Rates (EGP / USD)
+                  </span>
+                  <button class="btn-primary btn-sm" onclick="openAddRate()">
+                    <i class="fa-solid fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="st-list" id="st-rate-list"></div>
+              </div>
+            </div>
+          </div>
+          <!-- /page-settings -->
+        </div>
+        <!-- /main-content -->
+      </div>
+      <!-- /app-layout -->
+    </div>
+    <!-- /appContent -->
+
+    <script src="{% static 'js/Toast.js' %}"></script>
+    <script src="{% static 'js/Config.js' %}"></script>
+    <script src="{% static 'js/State.js' %}"></script>
+    <script src="{% static 'js/Utils.js' %}"></script>
+    <script src="{% static 'js/Api.js' %}"></script>
+    <script src="{% static 'js/Auth.js' %}"></script>
+    <script src="{% static 'js/Calendar.js' %}"></script>
+    <script src="{% static 'js/Crew.js' %}"></script>
+    <script src="{% static 'js/Notification.js' %}"></script>
+    <script src="{% static 'js/Pagination.js' %}"></script>
+    <script src="{% static 'js/Table.js' %}"></script>
+    <script src="{% static 'js/Timeline.js' %}"></script>
+    <script src="{% static 'js/Modals.js' %}"></script>
+    <script src="{% static 'js/Services.js' %}"></script>
+    <script src="{% static 'Masterdata/js/Settings.js' %}"></script>
+    <script src="{% static 'js/App.js' %}"></script>
+  </body>
+</html>

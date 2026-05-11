@@ -1,0 +1,547 @@
+<!-- ─── VESSEL VIEW MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel" id="m-vessel"></div>
+        <div class="modal-meta" id="m-meta"></div>
+        <div class="modal-date" id="m-date"></div>
+      </div>
+      <button class="close-btn" data-close="modalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-action-bar">
+        <button class="edit-btn" id="btn-open-edit-info">✏ Edit Info</button>
+        <button class="edit-btn" id="btn-open-edit-services">⚙ Edit Services</button>
+        <button class="btn-danger" id="btn-delete-vessel-main">🗑 Delete</button>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-gear"></i> Services</div>
+      <div id="m-services"></div>
+      <div id="m-summary"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── EDIT INFO MODAL ───────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="editInfoOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg">
+          <i class="fa-solid fa-pen-to-square"></i> EDIT VESSEL INFO
+        </div>
+        <div class="modal-date" id="ei-sub">Update the vessel's core details</div>
+      </div>
+      <button class="close-btn" data-close="editInfoOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Vessel Name *</label>
+        <input type="text" id="ei-name" />
+      </div>
+      <div class="form-group">
+        <label>Date * (DD.MM.YYYY HH:mm)</label>
+        <input type="text" id="ei-date" class="date-picker-input" placeholder="DD.MM.YYYY HH:mm" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Operator (OPR) *</label>
+          <select id="ei-opr"></select>
+        </div>
+        <div class="form-group">
+          <label>POC *</label>
+          <select id="ei-poc"></select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-danger" id="btn-delete-vessel-ei">🗑 Delete Vessel</button>
+      <button class="btn-cancel" data-close="editInfoOverlay">Cancel</button>
+      <button class="btn-primary" id="btn-save-edit-info">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── ADD VESSEL MODAL ──────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="addVesselOverlay">
+  <div class="modal modal--md">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg">
+          <i class="fa-solid fa-ship"></i> ADD NEW VESSEL
+        </div>
+        <div class="modal-date">Fill in vessel details below</div>
+      </div>
+      <button class="close-btn" data-close="addVesselOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vessel Name *</label>
+          <input type="text" id="av-name" />
+        </div>
+        <div class="form-group">
+          <label>Date * (DD.MM.YYYY HH:mm)</label>
+          <input type="text" id="av-date" class="date-picker-input"  placeholder="DD.MM.YYYY HH:mm" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Operator (OPR) *</label>
+          <select id="av-opr"></select>
+        </div>
+        <div class="form-group">
+          <label>POC *</label>
+          <select id="av-poc"></select>
+        </div>
+      </div>
+      <div class="form-group" id="av-port-wrap">
+        <label>Port</label>
+        <select id="av-port">
+          <option value="alexandria">Alexandria</option>
+          <option value="portsaid">Port Said</option>
+          <option value="damietta">Damietta</option>
+          <option value="suez">Suez</option>
+        </select>
+      </div>
+      <div class="section-title">
+        <i class="fa-solid fa-gear"></i> Services (optional)
+      </div>
+      <div class="services-form-list" id="av-services-list"></div>
+      <button class="add-svc-row-btn" id="btn-add-svc-av">+ Add Service</button>
+      <div class="summary-form-list" id="av-summary-list"></div>
+      <button class="add-svc-row-btn add-svc-row-btn--gold" id="btn-add-fin-av">+ Add Financial Field</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="addVesselOverlay">Cancel</button>
+      <button class="btn-primary btn-primary--success" id="btn-save-add-another">Save &amp; Add Another</button>
+      <button class="btn-primary" id="btn-save-new-vessel">Save Vessel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── EDIT SERVICES MODAL ───────────────────────────────────────────────── -->
+<div class="modal-overlay" id="editServicesOverlay">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="es-vessel-name"></div>
+        <div class="modal-date" id="es-vessel-sub"></div>
+      </div>
+      <button class="close-btn" data-close="editServicesOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vessel Name *</label>
+          <input type="text" id="es-name" />
+        </div>
+        <div class="form-group">
+          <label>Date * (DD.MM.YYYY HH:mm)</label>
+          <input type="text" id="es-date" class="date-picker-input tl-datetime"  placeholder="DD.MM.YYYY HH:mm" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>OPR *</label>
+          <select id="es-opr"></select>
+        </div>
+        <div class="form-group" id="portFieldWrap">
+          <label>Port</label>
+          <select id="es-port">
+            <option value="alexandria">Alexandria</option>
+            <option value="portsaid">Port Said</option>
+            <option value="damietta">Damietta</option>
+            <option value="suez">Suez</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>POC *</label>
+          <select id="es-poc"></select>
+        </div>
+      </div>
+      <div class="section-title">👤 Agents</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Entered By</label>
+          <select id="es-entered-by"></select>
+        </div>
+        <div class="form-group">
+          <label>Sailed By</label>
+          <select id="es-sailed-by"></select>
+        </div>
+      </div>
+      <div class="section-title">⚙ Services</div>
+      <div class="services-form-list" id="es-services-list"></div>
+      <button class="add-svc-row-btn" id="btn-add-svc-es">+ Add Service</button>
+      <div class="summary-form-list" id="es-summary-list"></div>
+      <button class="add-svc-row-btn add-svc-row-btn--gold" id="btn-add-fin-es">+ Add Financial Field</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-danger" id="btn-delete-vessel-es">
+        <i class="fa-solid fa-trash"></i> Delete Vessel
+      </button>
+      <div class="modal-footer-spacer"></div>
+      <button class="btn-cancel" data-close="editServicesOverlay">Cancel</button>
+      <button class="btn-primary" id="btn-save-edit-services">Save All Changes</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CREW CHANGE MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="crewModalOverlay">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg">
+          <i class="fa-solid fa-users"></i> CREW CHANGE
+        </div>
+        <div class="modal-date">Manage on-signers and off-signers</div>
+      </div>
+      <button class="close-btn" data-close="crewModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="crew-tabs">
+        <button class="crew-tab active" data-group="on">On-signers (Joining)</button>
+        <button class="crew-tab" data-group="off">Off-signers (Leaving)</button>
+      </div>
+      <div id="crew-group-on" class="crew-group active">
+        <div id="on-signers-list"></div>
+        <button class="add-crew-btn" id="btn-add-on-signer">
+          <i class="fa-solid fa-plus"></i> Add On-signer
+        </button>
+      </div>
+      <div id="crew-group-off" class="crew-group">
+        <div id="off-signers-list"></div>
+        <button class="add-crew-btn" id="btn-add-off-signer">
+          <i class="fa-solid fa-plus"></i> Add Off-signer
+        </button>
+        <button class="add-crew-btn add-crew-btn--gold" id="btn-upload-pdf">
+          📎 Upload Flight PDFs
+        </button>
+        <input type="file" id="pdf-upload-input" accept=".pdf" multiple hidden />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="crewModalOverlay">Cancel</button>
+      <button class="btn-primary" id="btn-save-crew">Save Crew Details</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── VESSEL SUMMARY MODAL ──────────────────────────────────────────────── -->
+<div class="modal-overlay" id="vesselSummaryOverlay">
+  <div class="modal modal--wide">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--xl" id="vs-vessel"></div>
+        <div class="modal-date" id="vs-meta"></div>
+      </div>
+      <button class="close-btn" data-close="vesselSummaryOverlay">✕</button>
+    </div>
+    <div class="modal-body" id="vs-body"></div>
+  </div>
+</div>
+
+
+<!-- ─── USER MODAL ────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="userModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="userModalTitle">👤 ADD USER</div>
+      </div>
+      <button class="close-btn" data-close="userModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" id="u-name" />
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="u-email" />
+      </div>
+      <div class="form-group" id="u-password-group">
+        <label>Password *</label>
+        <input type="password" id="u-password" />
+      </div>
+      <div class="form-group">
+        <label>Role *</label>
+        <select id="u-role">
+          <option value="readonly">Readonly (Accounting)</option>
+          <option value="alexandria">Alexandria</option>
+          <option value="portsaid">Port Said</option>
+          <option value="damietta">Damietta</option>
+          <option value="suez">Suez</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="form-group" id="u-port-group">
+        <label>Port</label>
+        <select id="u-port">
+          <option value="alexandria">Alexandria</option>
+          <option value="portsaid">Port Said</option>
+          <option value="damietta">Damietta</option>
+          <option value="suez">Suez</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="userModalOverlay">Cancel</button>
+      <button class="btn-primary" id="btn-save-user">Save User</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── TIMELINE MODAL ────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="timelineOverlay">
+  <div class="modal modal--lg">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="tl-vessel-name">⏱ VESSEL TIMELINE</div>
+        <div class="modal-date" id="tl-vessel-sub"></div>
+      </div>
+      <button class="close-btn" data-close="timelineOverlay">✕</button>
+    </div>
+    <div class="modal-body" id="tl-body">
+      <div class="timeline-events" id="tl-events"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="timelineOverlay">Close</button>
+      <button class="btn-primary" id="btn-save-timeline">Save Timeline</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CALENDAR MODAL ────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="calendarOverlay">
+  <div class="modal modal--xl">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="cal-title">📅 CALENDAR</div>
+      </div>
+      <button class="close-btn" data-close="calendarOverlay">✕</button>
+    </div>
+    <div class="modal-body" id="cal-body"></div>
+  </div>
+</div>
+
+
+<!-- ─── MANAGE OPTIONS MODAL ──────────────────────────────────────────────── -->
+<div class="modal-overlay" id="manageOptionsOverlay">
+  <div class="modal modal--md">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg">⚙ MANAGE OPTIONS</div>
+      </div>
+      <button class="close-btn" data-close="manageOptionsOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title">OPR Options</div>
+      <div id="mo-opr-list-modal" class="options-list"></div>
+      <div class="section-title section-title--mt">POC Options</div>
+      <div id="mo-poc-list-modal" class="options-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="manageOptionsOverlay">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── TEMPLATES ─────────────────────────────────────────────────────────── -->
+
+<template id="tpl-notif-banner-row">
+  <div class="notif-alert-row">
+    <span class="notif-alert-label"></span>
+    <span class="notif-alert-vessel"></span>
+    <span class="notif-alert-svcs"></span>
+  </div>
+</template>
+
+<template id="tpl-notif-item">
+  <div class="notif-item">
+    <div class="notif-vessel-name"></div>
+    <div class="notif-vessel-date"></div>
+    <div class="notif-services-list"></div>
+  </div>
+</template>
+
+<template id="tpl-notif-group-label">
+  <div class="notif-group-label"></div>
+</template>
+
+<template id="tpl-table-row">
+  <tr>
+    <td><span class="vessel-name"></span></td>
+    <td><span class="opr-badge"></span></td>
+    <td><span class="poc-badge"></span></td>
+    <td class="date-cell"></td>
+    <td><div class="services-cell"></div></td>
+    <td><span class="port-badge poc-badge"></span></td>
+    <td><button type="button" class="view-btn btn-timeline">⏱ Timeline</button></td>
+    <td><button type="button" class="view-btn btn-summary"><i class="fa-solid fa-clipboard-list"></i> Summary</button></td>
+    <td><button type="button" class="view-btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button></td>
+  </tr>
+</template>
+
+<template id="tpl-tl-event-row">
+  <div class="tl-event-row">
+    <div class="tl-event-label"></div>
+    <div class="tl-event-fields">
+      <input type="text" class="tl-datetime date-picker-input" placeholder="DD.MM.YYYY HH:mm" maxlength="16" />
+      <input type="text" class="tl-note" placeholder="Note (optional)" />
+    </div>
+  </div>
+</template>
+
+<template id="tpl-crew-card">
+  <div class="crew-member-card">
+    <div class="crew-member-header">
+      <span class="crew-member-name"></span>
+      <button type="button" class="btn-remove-crew">Remove</button>
+    </div>
+    <div class="crew-member-details">
+      <div class="crew-field">
+        <label>Full Name</label>
+        <input type="text" class="crew-name-input" />
+      </div>
+      <div class="crew-field">
+        <label>Personal Data</label>
+        <textarea class="crew-personal-input"></textarea>
+      </div>
+      <div class="crew-field">
+        <label>Flight Details</label>
+        <textarea class="crew-flight-input"></textarea>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- ─── OPR MODAL ─────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="oprModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="st-opr-modal-title">Add OPR</div>
+      </div>
+      <button class="close-btn" data-close="oprModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="st-opr-id" />
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" id="st-opr-name" placeholder="e.g. ARK" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="oprModalOverlay">Cancel</button>
+      <button class="btn-primary" onclick="saveOpr()">Save</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── POC MODAL ─────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="pocModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="st-poc-modal-title">Add POC</div>
+      </div>
+      <button class="close-btn" data-close="pocModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="st-poc-id" />
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" id="st-poc-name" placeholder="Full name" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="pocModalOverlay">Cancel</button>
+      <button class="btn-primary" onclick="savePoc()">Save</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── EXCHANGE RATE MODAL ───────────────────────────────────────────────── -->
+<div class="modal-overlay" id="rateModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="st-rate-modal-title">Add Exchange Rate</div>
+      </div>
+      <button class="close-btn" data-close="rateModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="st-rate-month-orig" />
+      <div class="form-group">
+        <label>Month * (YYYY-MM)</label>
+        <input type="month" id="st-rate-month" placeholder="2025-01" />
+      </div>
+      <div class="form-group">
+        <label>Rate (EGP per 1 USD) *</label>
+        <input type="number" id="st-rate-value" step="0.0001" placeholder="e.g. 48.75" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="rateModalOverlay">Cancel</button>
+      <button class="btn-primary" onclick="saveRate()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MANAGE OPTIONS MODAL ──────────────────────────────────────────────── -->
+<div class="modal-overlay" id="manageOptionsOverlay">
+  <div class="modal modal--md">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg">⚙ MANAGE OPTIONS</div>
+      </div>
+      <button class="close-btn" data-close="manageOptionsOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title">OPR Options</div>
+      <div id="mo-opr-list-modal" class="options-list"></div>
+      <div class="section-title section-title--mt">POC Options</div>
+      <div id="mo-poc-list-modal" class="options-list"></div>
+      <div class="section-title section-title--mt">Agent Options</div>
+      <div id="mo-agent-list-modal" class="options-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="manageOptionsOverlay">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── AGENT MODAL ───────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="agentModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-vessel modal-vessel--lg" id="st-agent-modal-title">Add Agent</div>
+      </div>
+      <button class="close-btn" data-close="agentModalOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="st-agent-id" />
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" id="st-agent-name" placeholder="Full name" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" data-close="agentModalOverlay">Cancel</button>
+      <button class="btn-primary" onclick="saveAgent()">Save</button>
+    </div>
+  </div>
+</div>

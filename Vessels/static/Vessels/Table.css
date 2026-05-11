@@ -1,0 +1,229 @@
+/* ═══════════════════════════════════════════════════════
+   table.css — main vessels table, badges, tags
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── CONTROLS BAR ─── */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+#results-count { font-size: 13px; color: var(--muted); }
+#results-count strong { color: var(--white); }
+
+/* ─── TABLE ─── */
+.table-container { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  table-layout: fixed;
+}
+
+thead th {
+  background: var(--navy3);
+  color: var(--teal);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 12px 16px;
+  text-align: center;        /* ← was left, now center */
+  border-bottom: 2px solid var(--teal2);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  vertical-align: middle;
+}
+thead th:hover { color: var(--white); }
+
+/* Vessel Name + Services left-aligned */
+thead th:nth-child(1) { text-align: left; }
+  
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+tbody tr:hover { background: rgba(0,180,216,0.07); }
+
+tbody td {
+  padding: 11px 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-align: center;        /* ← unified with headers */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Vessel Name + Services left-aligned */
+tbody td:nth-child(1) { text-align: left; }
+
+/* ─── SORT ARROW ─── */
+.sort-arrow {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 10px;
+  opacity: 0.4;
+  vertical-align: middle;
+  /* Remove any absolute positioning */
+  position: static;
+  transform: none;
+}
+thead th.sorted .sort-arrow { opacity: 1; color: var(--gold); }
+
+/* ─── COLUMN WIDTHS ─── */
+thead th:nth-child(1) { width: 10%; } /* Vessel Name */
+thead th:nth-child(2) { width: 7%;  } /* OPR */
+thead th:nth-child(3) { width: 7%;  } /* POC */
+thead th:nth-child(4) { width: 10%; } /* Date */
+thead th:nth-child(5) { width: 14%; } /* Services */
+thead th:nth-child(6) { width: 10%; } /* Port */
+thead th:nth-child(7) { width: 10%; } /* Timeline */
+thead th:nth-child(8) { width: 10%; } /* Summary */
+thead th:nth-child(9) { width: 8%;  } /* Delete */
+
+/* ─── SERVICES CELL ─── */
+.services-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;      /* ← was 320px fixed, now fills column */
+}
+
+/* ─── BADGES ─── */
+.vessel-name { font-weight: 600; color: var(--white); font-size: 13.5px; }
+
+.opr-badge {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+}
+/* uppercase variants (from backend) */
+.opr-ARK { background: rgba(0,180,216,0.15);   color: var(--ark-color); border: 1px solid rgba(0,180,216,0.3); }
+.opr-MSK { background: rgba(244,162,97,0.15);  color: var(--msk-color); border: 1px solid rgba(244,162,97,0.3); }
+.opr-OTH { background: rgba(168,218,220,0.15); color: var(--oth-color); border: 1px solid rgba(168,218,220,0.3); }
+/* lowercase variants (from getOprClass()) */
+.opr-ark { background: rgba(0,180,216,0.15);   color: var(--ark-color); border: 1px solid rgba(0,180,216,0.3); }
+.opr-msk { background: rgba(244,162,97,0.15);  color: var(--msk-color); border: 1px solid rgba(244,162,97,0.3); }
+.opr-oth,
+.opr-other { background: rgba(168,218,220,0.15); color: var(--oth-color); border: 1px solid rgba(168,218,220,0.3); }
+
+.poc-badge {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 4px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.date-cell { color: var(--muted); font-size: 12.5px; }
+
+
+.svc-tag {
+  background: rgba(82,183,136,0.12);
+  border: 1px solid rgba(82,183,136,0.25);
+  color: var(--success);
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+}
+
+.no-services { color: rgba(255,255,255,0.2); font-size: 12px; font-style: italic; }
+.total-cell  { font-weight: 600; color: var(--gold); font-size: 13px; }
+
+/* ─── PORT BANNER ─── */
+#portBanner {
+  display: none;
+  padding: 10px 0;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ─── EMPTY STATE ─── */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state p { font-size: 15px; }
+
+
+tbody td:nth-child(5) {
+  text-align: center;  /* centers the — */
+}
+
+tbody td:nth-child(5) .services-cell {
+  text-align: left;    /* tags stay left */
+  display: flex;
+  justify-content: flex-start;
+}
+
+.no-services {
+  color: rgba(255,255,255,0.2);
+  font-size: 12px;
+  font-style: italic;
+  display: block;
+  text-align: center;
+}
+
+/* Services column — fully centered */
+thead th:nth-child(5),
+tbody td:nth-child(5) {
+  text-align: center;
+  padding-left: 16px; /* back to normal padding */
+}
+
+.services-cell {
+  display: inline-flex;  /* ← inline-flex so it centers inside the td */
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.no-services {
+  color: rgba(255,255,255,0.2);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ─── DATE FILTER ─── */
+.date-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--navy3);
+  border: 1px solid rgba(0, 180, 216, 0.3);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 42px;
+  transition: border-color 0.2s;
+}
+.date-filter-wrap:focus-within { border-color: var(--teal); }
+.date-filter-wrap .fa-calendar  { color: var(--muted); font-size: 14px; margin-right: 8px; }
+.date-filter-input {
+  width: 105px;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  padding: 0;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+.date-filter-input::placeholder { color: var(--muted); }
+.date-filter-sep { color: var(--muted); font-size: 12px; padding: 0 6px; }
+.btn-clear-date {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: color 0.2s;
+}
+.btn-clear-date:hover { color: var(--danger); }
